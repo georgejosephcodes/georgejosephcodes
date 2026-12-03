@@ -1,252 +1,96 @@
-<h1 align="center">Hi 👋, I'm George Joseph</h1>
-
-<p align="center">
-  <b>Computer Science & AI Student · Backend Developer · Competitive Programmer</b>
+<p align="left">
+  <img src="./assets/hero-console.svg" alt="George Joseph — Backend Systems & Distributed Concurrency Console" width="100%" />
 </p>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/georgejosephx">
-    <img src="https://img.shields.io/badge/LinkedIn-0A77B6?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
+[![GitHub](https://img.shields.io/badge/GitHub-georgejosephcodes-18181B?style=flat-square&logo=github&logoColor=white)](https://github.com/georgejosephcodes)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-georgejosephx-0969DA?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/georgejosephx)
+
+---
+
+## Featured Systems
+
+### `01` RushLock — Flash-Sale & Ticket Booking Engine
+
+[![Source](https://img.shields.io/badge/Source-RushLock-18181B?style=flat-square&logo=github&logoColor=white)](https://github.com/georgejosephcodes/RushLock)
+[![Live API](https://img.shields.io/badge/Live_API-Scalar_Docs-0969DA?style=flat-square)](https://flashdrop-fogw.onrender.com/docs)
+
+<p align="left">
+  <img src="./assets/rushlock-pipeline.svg" alt="RushLock animated Redis Lua and Streams ingest pipeline" width="100%" />
+</p>
+
+- **Atomic Redis ingest:** Executes stock decrements, 1-per-user caps, synchronous hold creation, and Redis `TIME` checks inside `reserve_stock.lua`, eliminating PostgreSQL row-lock contention under burst load.
+- **Crash-safe write-behind:** Sequences transitions via Redis Streams (`XREADGROUP` + `XAUTOCLAIM` recovery), flushing batches (`50` rows or `500 ms`) with idempotent `ON CONFLICT` upserts and sorted-set hold reclamation (`holds:expiry`).
+- **Measured:** `5,000 req/s` single-process (`31 ms` p50, `73 ms` p99) · `3,334 req/s` avg in Compose across `10,000` requests (`200` conns) · `100/100` orders · `0` oversold · `3` Postgres connections · `12/12` integration tests.
+
+---
+
+### `02` CacheIQ — Two-Layer Semantic Cache for RAG
+
+[![Source](https://img.shields.io/badge/Source-CacheIQ-18181B?style=flat-square&logo=github&logoColor=white)](https://github.com/georgejosephcodes/CacheIQ)
+
+<p align="left">
+  <img src="./assets/cacheiq-pipeline.svg" alt="CacheIQ animated two-layer semantic RAG cache pipeline" width="100%" />
+</p>
+
+- **Cost-first cache ordering:** Checks Redis SHA-256 (`+ kb_version`) exact match (`POST /api/chat`) before computing local `Xenova/all-MiniLM-L6-v2` (384-dim) embeddings and querying `pgvector` HNSW cosine similarity (`>= 0.85`).
+- **Async ingestion & control plane:** Exposes `POST /api/documents`, `DELETE /api/documents/:id`, `POST /admin/batch-import`, and `PUT /admin/invalidate` backed by BullMQ workers (Bull Board at `/admin/queues`), `SET NX EX` single-flight locking, `/api/metrics`, and Scalar OpenAPI docs (`/docs`).
+- **Measured:** `98.5%` cache hit rate (`985/1,000` queries, `0` errors), cutting `841 ms` p50 LLM misses down to `2 ms` (Redis exact hit) and `16 ms` (`pgvector` semantic hit).
+
+---
+
+### `03` Loopless — Agentic Trip Planner & C++ Route Optimizer
+
+[![Source](https://img.shields.io/badge/Source-Loopless-18181B?style=flat-square&logo=github&logoColor=white)](https://github.com/georgejosephcodes/Loopless)
+[![Live App](https://img.shields.io/badge/Live_App-loopless-0969DA?style=flat-square)](https://loopless-nine.vercel.app/)
+
+<p align="left">
+  <img src="./assets/loopless-tsp.svg" alt="Loopless animated LangGraph pipeline and C++ Held-Karp TSP tour" width="100%" />
+</p>
+
+- **6-node LangGraph pipeline:** Streams SSE updates (`POST /api/ai-plan`) with Geoapify geocoding and Haversine radius validation to prevent coordinate hallucination.
+- **Native C++ Held-Karp solver:** Compiled binary (`g++ -O3`, `O(n² · 2ⁿ)`, `n <= 16`) computing exact round-trip and fixed-endpoint one-way routes over OpenRouteService matrices, paired with multi-tier Redis caching and Clerk-authenticated `Socket.IO` rooms.
+- **Measured:** C++ TSP solves in `6.77 ms` (`n = 4`), `7.96 ms` (`n = 12`), and `27.95 ms` (`n = 16`) · `56/56` backend tests passing.
+
+---
+
+### `04` JobMQ — Concurrent Job Scheduler in Go
+
+[![Source](https://img.shields.io/badge/Source-jobmq-18181B?style=flat-square&logo=github&logoColor=white)](https://github.com/georgejosephcodes/jobmq)
+
+<p align="left">
+  <img src="./assets/jobmq-workers.svg" alt="JobMQ animated Go worker pool and PostgreSQL lease heartbeat flow" width="100%" />
+</p>
+
+- **Postgres-only coordination:** Schedules and executes concurrent jobs across multiple Go instances without Redis, Kafka, or external lock services.
+- **Failure-window isolation:** Combines capacity-aware bounded fetching, `FOR UPDATE SKIP LOCKED` claiming, lease-token-validated completions, instance heartbeats, and durable retry budgets (`failure_count` / `max_failures`).
+- **Measured:** Verified recovery of `1,000` queued jobs after a forced instance crash.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| **Languages** | ![Go](https://img.shields.io/badge/Go-18181B?style=flat-square&logo=go&logoColor=00ADD8) ![C++](https://img.shields.io/badge/C++-18181B?style=flat-square&logo=cplusplus&logoColor=00599C) ![Java](https://img.shields.io/badge/Java-18181B?style=flat-square&logo=openjdk&logoColor=white) ![C](https://img.shields.io/badge/C-18181B?style=flat-square&logo=c&logoColor=A8B9CC) ![Python](https://img.shields.io/badge/Python-18181B?style=flat-square&logo=python&logoColor=3776AB) ![JavaScript](https://img.shields.io/badge/JavaScript-18181B?style=flat-square&logo=javascript&logoColor=F7DF1E) ![SQL](https://img.shields.io/badge/SQL-18181B?style=flat-square&logo=mysql&logoColor=4479A1) |
+| **Backend & Real-Time** | ![Node.js](https://img.shields.io/badge/Node.js-18181B?style=flat-square&logo=nodedotjs&logoColor=339933) ![Express](https://img.shields.io/badge/Express-18181B?style=flat-square&logo=express&logoColor=white) ![Socket.IO](https://img.shields.io/badge/Socket.IO-18181B?style=flat-square&logo=socketdotio&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-18181B?style=flat-square&logo=flask&logoColor=white) ![Nginx](https://img.shields.io/badge/Nginx-18181B?style=flat-square&logo=nginx&logoColor=009639) |
+| **Data & Caching** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_/_pgvector-18181B?style=flat-square&logo=postgresql&logoColor=4169E1) ![Redis](https://img.shields.io/badge/Redis_(Lua_·_Streams)-18181B?style=flat-square&logo=redis&logoColor=DC382D) ![MongoDB](https://img.shields.io/badge/MongoDB-18181B?style=flat-square&logo=mongodb&logoColor=47A248) |
+| **AI & ML** | ![Gemini](https://img.shields.io/badge/Gemini_API-18181B?style=flat-square&logo=googlegemini&logoColor=4285F4) ![LangGraph](https://img.shields.io/badge/LangGraph-18181B?style=flat-square&logo=langchain&logoColor=white) ![all-MiniLM-L6-v2](https://img.shields.io/badge/all--MiniLM--L6--v2-18181B?style=flat-square&logo=huggingface&logoColor=FFD21E) ![scikit-learn](https://img.shields.io/badge/scikit--learn-18181B?style=flat-square&logo=scikitlearn&logoColor=F7931E) ![BullMQ](https://img.shields.io/badge/BullMQ-18181B?style=flat-square&logo=redis&logoColor=DC382D) |
+| **Frontend & Infra** | ![React](https://img.shields.io/badge/React-18181B?style=flat-square&logo=react&logoColor=61DAFB) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-18181B?style=flat-square&logo=tailwindcss&logoColor=06B6D4) ![Docker](https://img.shields.io/badge/Docker-18181B?style=flat-square&logo=docker&logoColor=2496ED) ![Linux](https://img.shields.io/badge/Linux-18181B?style=flat-square&logo=linux&logoColor=FCC624) ![Git](https://img.shields.io/badge/Git-18181B?style=flat-square&logo=git&logoColor=F05032) ![Postman](https://img.shields.io/badge/Postman-18181B?style=flat-square&logo=postman&logoColor=FF6C37) |
+
+---
+
+## Competitive Programming & Honors
+
+<p align="left">
+  <img src="./assets/cp-telemetry.svg" alt="Competitive programming ratings and engineering honors telemetry" width="100%" />
 </p>
 
 ---
 
-<h2>🚀 About Me</h2>
+## Earlier & Supporting Projects
 
-<p>
-I'm a Computer Science & Artificial Intelligence student interested in
-backend engineering, distributed systems, concurrency, databases, and
-algorithmic problem solving.
-</p>
-
-<p>
-I enjoy building practical backend systems and progressively improving
-their scalability and reliability by solving concrete engineering problems.
-I'm also an active competitive programmer with 2,000+ problems solved.
-</p>
-
----
-
-<h2>🛠️ Languages & Technologies</h2>
-
-<h3>Languages</h3>
-
-<p>
-  <a href="https://go.dev/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original-wordmark.svg" alt="Go" width="42" height="42"/>
-  </a>
-  <a href="https://isocpp.org/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++" width="42" height="42"/>
-  </a>
-  <a href="https://www.cprogramming.com/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="C" width="42" height="42"/>
-  </a>
-  <a href="https://www.python.org/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="42" height="42"/>
-  </a>
-  <a href="https://www.javascript.com/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript" width="42" height="42"/>
-  </a>
-  <a href="https://www.mysql.com/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="SQL" width="42" height="42"/>
-  </a>
-</p>
-
-<h3>Backend & Databases</h3>
-
-<p>
-  <a href="https://go.dev/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original-wordmark.svg" alt="Go" width="42" height="42"/>
-  </a>
-  <a href="https://nodejs.org/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg" alt="Node.js" width="42" height="42"/>
-  </a>
-  <a href="https://expressjs.com/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original-wordmark.svg" alt="Express.js" width="42" height="42"/>
-  </a>
-  <a href="https://www.postgresql.org/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg" alt="PostgreSQL" width="42" height="42"/>
-  </a>
-  <a href="https://www.mongodb.com/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="MongoDB" width="42" height="42"/>
-  </a>
-  <a href="https://redis.io/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original-wordmark.svg" alt="Redis" width="42" height="42"/>
-  </a>
-</p>
-
-<h3>Tools & Infrastructure</h3>
-
-<p>
-  <a href="https://www.docker.com/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg" alt="Docker" width="42" height="42"/>
-  </a>
-  <a href="https://git-scm.com/">
-    <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git" width="42" height="42"/>
-  </a>
-  <a href="https://www.postman.com/">
-    <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="Postman" width="42" height="42"/>
-  </a>
-  <a href="https://www.linux.org/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="Linux" width="42" height="42"/>
-  </a>
-</p>
-
-<h3>Frontend & ML</h3>
-
-<p>
-  <a href="https://react.dev/">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="React" width="42" height="42"/>
-  </a>
-  <a href="https://tailwindcss.com/">
-    <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="Tailwind CSS" width="42" height="42"/>
-  </a>
-  <a href="https://scikit-learn.org/">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" alt="scikit-learn" width="42" height="42"/>
-  </a>
-</p>
-
----
-
-<h2>🚀 Featured Projects</h2>
-
-<h3>⚙️ JobMQ</h3>
-
-<p>
-Concurrent job scheduling and execution system built in Go and PostgreSQL,
-designed to evolve from a single-process scheduler into a fault-tolerant
-multi-instance system.
-</p>
-
-<ul>
-  <li>Built a bounded scheduler with capacity-aware database fetching and backpressure.</li>
-  <li>Implemented atomic job claiming using PostgreSQL row locking and <code>FOR UPDATE SKIP LOCKED</code>.</li>
-  <li>Added PostgreSQL-backed execution leases with heartbeats and stale-worker protection.</li>
-  <li>Used Go goroutines, worker pools, priority queues and <code>pgxpool</code>.</li>
-  <li>Designed the system version-by-version around concrete scalability and reliability problems.</li>
-</ul>
-
-<p>
-  <a href="https://github.com/georgejosephcodes/jobmq">
-    <img src="https://img.shields.io/badge/Repository-JobMQ-black?style=for-the-badge&logo=github" alt="JobMQ Repository"/>
-  </a>
-</p>
-
-<h3>💊 MedInventory</h3>
-
-<p>
-AI-powered medical inventory management system built with Node.js,
-Express.js, MongoDB, Redis, JWT, Flask and scikit-learn.
-</p>
-
-<ul>
-  <li>Implemented FEFO-based stock issuance to reduce expired-stock wastage.</li>
-  <li>Used Redis distributed locking for consistent concurrent stock operations.</li>
-  <li>Integrated a Python Flask service for anomaly detection.</li>
-  <li>Automated inventory analysis using scheduled processing.</li>
-</ul>
-
-<h3>🗺️ Loopless</h3>
-
-<p>
-AI-powered travel planner combining React, Express.js, a native C++ TSP
-solver, real road-distance matrices, Gemini API and Redis.
-</p>
-
-<ul>
-  <li>Built a native C++ TSP solver for route optimization.</li>
-  <li>Integrated Gemini API for natural-language travel planning.</li>
-  <li>Used real road-distance matrices instead of straight-line distances.</li>
-  <li>Implemented Redis-backed caching to reduce redundant API requests.</li>
-</ul>
-
-<h3>🤝 SevaLink</h3>
-
-<p>
-AI-assisted volunteer coordination platform built with React, Node.js,
-Express.js, Firebase, Google Maps API and Gemini API.
-</p>
-
-<ul>
-  <li>Matched volunteers using geospatial and multi-parameter filtering.</li>
-  <li>Used Firebase Realtime Database for live application updates.</li>
-  <li>Integrated Gemini API for AI-assisted coordination.</li>
-</ul>
-
----
-
-<h2>🏆 Achievements</h2>
-
-<ul>
-  <li>
-    <b>Google Big Code 2026:</b> Advanced to Round 2, ranking among the
-    <b>top 1,500 out of 15,000+</b> participants.
-  </li>
-
-  <li>
-    <b>Flipkart GRiD 8.0:</b> National Semi-Finalist.
-  </li>
-
-  <li>
-    <b>LeetCode:</b> Knight — maximum rating <b>1905</b>.
-  </li>
-
-  <li>
-    <b>CodeChef:</b> 4-Star — maximum rating <b>1811</b>.
-  </li>
-
-  <li>
-    <b>Codeforces:</b> Specialist — maximum rating <b>1520</b>.
-  </li>
-
-  <li>
-    Solved <b>2,000+ algorithmic problems</b> and participated in
-    <b>130+ contests</b>.
-  </li>
-</ul>
-
----
-
-<h2>💻 Competitive Programming</h2>
-
-<p>
-I enjoy solving problems involving data structures, graphs, dynamic
-programming, greedy algorithms, binary search, optimization and
-competitive programming techniques.
-</p>
-
-<p>
-  <a href="https://leetcode.com/">
-    <img src="https://img.shields.io/badge/LeetCode-Knight-orange?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"/>
-  </a>
-  <a href="https://codeforces.com/">
-    <img src="https://img.shields.io/badge/Codeforces-Specialist-blue?style=for-the-badge" alt="Codeforces"/>
-  </a>
-  <a href="https://www.codechef.com/">
-    <img src="https://img.shields.io/badge/CodeChef-4★-brown?style=for-the-badge&logo=codechef&logoColor=white" alt="CodeChef"/>
-  </a>
-</p>
-
-<p align="center">
-  <b>2,000+ Problems Solved</b> &nbsp;•&nbsp;
-  <b>130+ Contests</b>
-</p>
-
----
-
-<h2>⚡️ Connect With Me</h2>
-
-<p>
-  <a href="https://www.linkedin.com/in/georgejosephx">
-    <img src="https://img.shields.io/badge/LinkedIn-0A77B6?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
-</p>
-
----
-
-<h2>🐍 GitHub Contributions</h2>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/georgejosephcodes/georgejosephcodes/output/snake-purple.svg" alt="GitHub Contribution Snake"/>
-</p>
+| Project | Focus | Stack | Links |
+|---|---|---|---|
+| **RepoPilot** | Repository assistant using AST-aware indexing, RAG, vector search, and source-level citations | `Go` · `RAG` | [Source](https://github.com/georgejosephcodes/RepoPilot) |
+| **MedInventory** | Hospital inventory system with FEFO stock issuance, Redis distributed locks, audit logs, and anomaly detection | `Node.js` · `MongoDB` · `Redis` · `Flask` · `scikit-learn` | [Source](https://github.com/georgejosephcodes/MedInventory) · [Live](https://medinventory2.netlify.app/login) |
+| **SevaLink** | Volunteer coordination platform with geospatial filtering, Firebase live sync, and Gemini assistance | `React` · `Node.js` · `Firebase` · `Google Maps API` | — |

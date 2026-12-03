@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="230" viewBox="0 0 840 230" role="img" aria-label="competitive_programming // honors &amp; academic telemetry">
+
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; white-space: pre; }
+      .bg { fill: #0D1117; }
+      .bar { fill: #161B22; }
+      .border { fill: none; stroke: #30363D; stroke-width: 1; }
+      .divider { stroke: #21262D; stroke-width: 1; }
+      .fg { fill: #E6EDF3; }
+      .muted { fill: #8B949E; }
+      .dim { fill: #484F58; }
+      .box { fill: #6E7681; }
+      .blue { fill: #58A6FF; }
+      .green { fill: #3FB950; }
+      .amber { fill: #D29922; }
+      .red { fill: #F85149; }
+
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      .cursor { animation: blink 1.1s steps(1) infinite; }
+    </style>
+  </defs>
+
+
+  <rect x="0.5" y="0.5" width="839" height="229" rx="6" class="bg"/>
+  <path d="M 1 6.5 Q 1 1 6.5 1 L 833.5 1 Q 839 1 839 6.5 L 839 30 L 1 30 Z" class="bar"/>
+  <line x1="1" y1="30" x2="839" y2="30" class="divider"/>
+  <text x="20" y="20" font-size="12" class="green" opacity="1">⠋<animate attributeName="opacity" values="1;0;0" keyTimes="0;0.1;1" dur="1.0s" begin="0.0s" repeatCount="indefinite"/></text>
+  <text x="20" y="20" font-size="12" class="green" opacity="0">⠙<animate attributeName="opacity" values="1;0;0" keyTimes="0;0.1;1" dur="1.0s" begin="0.1s" repeatCount="indefinite"/></text>
+  <text x="20" y="20" font-size="12" class="green" opacity="0">⠹<animate attributeName="opacity" values="1;0;0" keyTimes="0;0.1;1" dur="1.0s" begin="0.2s" repeatCount="indefinite"/></text>
+  <text x="20" y="20" font-size="12" class="green" opacity="0">⠸<animate attributeName="opacity" values="1;0;0" keyTimes="0;0.1;1" dur="1.0s" begin="0.3s" repeatCount="indefinite"/></text>
+  <text x="20" y="20" font-size="12" class="green" opacity="0">⠼<animate attributeName="opacity" values="1;0;0" keyTimes="0;0.1;1" dur="1.0s" begin="0.4s" repeatCount="indefinite"/></text>
+  <text x="20" y="20" font-size="12" class="green" opacity="0">⠴<animate attributeName="opacity" values="1;0;0" keyTimes="0;0.1;1" dur="1.0s" begin="0.5s" repeatCount="indefinite"/></text>
+  <text x="20" y="20" font-size="12" class="green" opacity="0">⠦<animate attributeName="opacity" values="1;0;0" keyTimes="0;0.1;1" dur="1.0s" begin="0.6s" repeatCount="indefinite"/></text>
+  <text x="20" y="20" font-size="12" class="green" opacity="0">⠧<animate attributeName="opacity" values="1;0;0" keyTimes="0;0.1;1" dur="1.0s" begin="0.7s" repeatCount="indefinite"/></text>
+  <text x="20" y="20" font-size="12" class="green" opacity="0">⠇<animate attributeName="opacity" values="1;0;0" keyTimes="0;0.1;1" dur="1.0s" begin="0.8s" repeatCount="indefinite"/></text>
+  <text x="20" y="20" font-size="12" class="green" opacity="0">⠏<animate attributeName="opacity" values="1;0;0" keyTimes="0;0.1;1" dur="1.0s" begin="0.9s" repeatCount="indefinite"/></text>
+  <text x="36" y="20" font-size="11.5" font-weight="600" class="fg" xml:space="preserve">competitive_programming // honors &amp; academic telemetry</text>
+  <text x="822" y="20" font-size="11" font-weight="600" text-anchor="end" class="amber" xml:space="preserve">9.0 CGPA · 2,000+ SOLVED · 130+ CONTESTS</text>
+  <text x="28" y="52" font-size="10.5" font-weight="600" class="muted" xml:space="preserve">platform / event</text>
+  <text x="284" y="52" font-size="10.5" font-weight="600" class="muted" xml:space="preserve">standing</text>
+  <text x="498" y="52" font-size="10.5" font-weight="600" class="muted" xml:space="preserve">metric</text>
+  <line x1="20" y1="58" x2="820" y2="58" class="divider"/>
+  <rect x="20" y="61" width="800" height="19" rx="2" fill="#161B22" opacity="0.9"><animate attributeName="opacity" values="0.9;0.9;0;0" keyTimes="0;0.15;0.20;1" dur="4.8s" begin="0.0s" repeatCount="indefinite"/></rect>
+  <text x="28" y="74" font-size="11.5" class="fg" xml:space="preserve">Adobe University Hackathon 2026</text>
+  <text x="284" y="74" font-size="11.5" class="green" xml:space="preserve">[Top 400 Teams]</text>
+  <text x="498" y="74" font-size="11.5" class="muted" xml:space="preserve">Out of 300,000+ participants</text>
+  <text x="795" y="74" font-size="11" text-anchor="end" class="dim" xml:space="preserve">verified</text>
+  <rect x="20" y="83" width="800" height="19" rx="2" fill="#161B22" opacity="0"><animate attributeName="opacity" values="0.9;0.9;0;0" keyTimes="0;0.15;0.20;1" dur="4.8s" begin="0.8s" repeatCount="indefinite"/></rect>
+  <text x="28" y="96" font-size="11.5" class="fg" xml:space="preserve">Google Big Code 2026</text>
+  <text x="284" y="96" font-size="11.5" class="blue" xml:space="preserve">[Round 2 Qualifier]</text>
+  <text x="498" y="96" font-size="11.5" class="muted" xml:space="preserve">Top 1,500 / 15,000+</text>
+  <text x="795" y="96" font-size="11" text-anchor="end" class="dim" xml:space="preserve">verified</text>
+  <rect x="20" y="105" width="800" height="19" rx="2" fill="#161B22" opacity="0"><animate attributeName="opacity" values="0.9;0.9;0;0" keyTimes="0;0.15;0.20;1" dur="4.8s" begin="1.6s" repeatCount="indefinite"/></rect>
+  <text x="28" y="118" font-size="11.5" class="fg" xml:space="preserve">Flipkart GRiD 8.0</text>
+  <text x="284" y="118" font-size="11.5" class="blue" xml:space="preserve">[National Semi-Finalist]</text>
+  <text x="498" y="118" font-size="11.5" class="muted" xml:space="preserve">National engineering track</text>
+  <text x="795" y="118" font-size="11" text-anchor="end" class="dim" xml:space="preserve">verified</text>
+  <rect x="20" y="127" width="800" height="19" rx="2" fill="#161B22" opacity="0"><animate attributeName="opacity" values="0.9;0.9;0;0" keyTimes="0;0.15;0.20;1" dur="4.8s" begin="2.4s" repeatCount="indefinite"/></rect>
+  <text x="28" y="140" font-size="11.5" class="fg" xml:space="preserve">LeetCode</text>
+  <text x="284" y="140" font-size="11.5" class="amber" xml:space="preserve">[Knight]</text>
+  <text x="498" y="140" font-size="11.5" class="muted" xml:space="preserve">1905 peak rating</text>
+  <text x="795" y="140" font-size="11" text-anchor="end" class="dim" xml:space="preserve">verified</text>
+  <rect x="20" y="149" width="800" height="19" rx="2" fill="#161B22" opacity="0"><animate attributeName="opacity" values="0.9;0.9;0;0" keyTimes="0;0.15;0.20;1" dur="4.8s" begin="3.2s" repeatCount="indefinite"/></rect>
+  <text x="28" y="162" font-size="11.5" class="fg" xml:space="preserve">CodeChef</text>
+  <text x="284" y="162" font-size="11.5" class="blue" xml:space="preserve">[4-Star]</text>
+  <text x="498" y="162" font-size="11.5" class="muted" xml:space="preserve">1811 peak · Global #196</text>
+  <text x="795" y="162" font-size="11" text-anchor="end" class="dim" xml:space="preserve">verified</text>
+  <rect x="20" y="171" width="800" height="19" rx="2" fill="#161B22" opacity="0"><animate attributeName="opacity" values="0.9;0.9;0;0" keyTimes="0;0.15;0.20;1" dur="4.8s" begin="4.0s" repeatCount="indefinite"/></rect>
+  <text x="28" y="184" font-size="11.5" class="fg" xml:space="preserve">Codeforces</text>
+  <text x="284" y="184" font-size="11.5" class="green" xml:space="preserve">[Specialist]</text>
+  <text x="498" y="184" font-size="11.5" class="muted" xml:space="preserve">1520 peak · Global #664 (Div 4)</text>
+  <text x="795" y="184" font-size="11" text-anchor="end" class="dim" xml:space="preserve">verified</text>
+  <line x1="20" y1="196" x2="820" y2="196" class="divider"/>
+  <text x="28" y="214" font-size="11" class="green" xml:space="preserve">$ cgpa = 9.0/10.0 (IIIT Lucknow)  |  solved = 2,000+  |  contests = 130+</text>
+  <rect x="572" y="204" width="6" height="11" class="green cursor"/>
+
+  <rect x="0.5" y="0.5" width="839" height="229" rx="6" class="border"/>
+</svg>
