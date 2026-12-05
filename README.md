@@ -100,9 +100,10 @@
 ## Commit Activity
 
 <p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/georgejosephcodes/georgejosephcodes/output/snake-terminal.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/georgejosephcodes/georgejosephcodes/output/snake-light.svg" />
-    <img src="https://raw.githubusercontent.com/georgejosephcodes/georgejosephcodes/output/snake-terminal.svg" alt="GitHub Contribution Snake" width="100%" />
-  </picture>
+  <a href="https://github.com/Sur1ive/contribution-fx">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/georgejosephcodes/georgejosephcodes/output/fx2-dark.svg" />
+      <img src="https://raw.githubusercontent.com/georgejosephcodes/georgejosephcodes/output/fx2.svg" alt="Contribution FX (fx2) animated commit graph" width="100%" />
+    </picture>
+  </a>
 </p>
