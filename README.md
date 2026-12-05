@@ -94,3 +94,15 @@
 | **RepoPilot** | Repository assistant using AST-aware indexing, RAG, vector search, and source-level citations | `Go` · `RAG` | [Source](https://github.com/georgejosephcodes/RepoPilot) |
 | **MedInventory** | Hospital inventory system with FEFO stock issuance, Redis distributed locks, audit logs, and anomaly detection | `Node.js` · `MongoDB` · `Redis` · `Flask` · `scikit-learn` | [Source](https://github.com/georgejosephcodes/MedInventory) · [Live](https://medinventory2.netlify.app/login) |
 | **SevaLink** | Volunteer coordination platform with geospatial filtering, Firebase live sync, and Gemini assistance | `React` · `Node.js` · `Firebase` · `Google Maps API` | — |
+
+---
+
+## Commit Activity
+
+<p align="left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/georgejosephcodes/georgejosephcodes/output/snake-terminal.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/georgejosephcodes/georgejosephcodes/output/snake-light.svg" />
+    <img src="https://raw.githubusercontent.com/georgejosephcodes/georgejosephcodes/output/snake-terminal.svg" alt="GitHub Contribution Snake" width="100%" />
+  </picture>
+</p>
