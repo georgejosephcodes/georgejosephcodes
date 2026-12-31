@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="266" viewBox="0 0 860 266" role="img" aria-label="RushLock architecture schematic: atomic Redis Lua reservation, 409 zero-DB reject path, and async write-behind Streams to Postgres 16">
+<defs>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+  </style>
+  <pattern id="rl-grid-dark" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" fill="#2A323D" opacity="0.45"/></pattern>
+  <marker id="rl-arr-dark" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#6E7681" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="rl-arr-g-dark" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#34D399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="rl-arr-r-dark" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#F07178" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <path id="rl-p-in" d="M 142 96 L 182 96"/>
+  <path id="rl-p-lua" d="M 358 96 L 404 96"/>
+  <path id="rl-p-rej" d="M 598 96 L 676 96"/>
+  <path id="rl-p-ok" d="M 502 122 L 502 164"/>
+  <path id="rl-p-pg" d="M 412 190 L 366 190 M 226 190 L 182 190"/>
+  <path id="rl-p-stream" d="M 412 190 L 366 190"/>
+  <path id="rl-p-flush" d="M 226 190 L 182 190"/>
+  <path id="rl-p-hold" d="M 600 190 L 676 190"/>
+</defs>
+<rect x="0.5" y="0.5" width="859" height="265" rx="10" fill="#0D1117" stroke="#262D37"/>
+<rect x="1" y="39" width="858" height="190" fill="url(#rl-grid-dark)" opacity="0.65"/>
+<rect x="18" y="15" width="3" height="12" rx="1.5" fill="#34D399"/>
+<text x="29" y="25" class="mono" font-size="11.5" font-weight="600" fill="#F0F3F6">RushLock</text>
+<text x="95" y="25" class="mono" font-size="11" fill="#6E7681">atomic reserve &amp; write-behind path</text>
+<text x="842" y="25" class="mono" font-size="11" fill="#34D399" text-anchor="end">5,000 req/s  ·  31ms p50  ·  0 oversold</text>
+<line x1="1" y1="39" x2="859" y2="39" stroke="#262D37" stroke-width="1"/>
+<rect x="396" y="50" width="212" height="84" rx="8" fill="#102820" fill-opacity="0.35" stroke="#34D399" stroke-width="1" stroke-dasharray="4 3" stroke-opacity="0.6"/>
+<text x="406" y="63" class="mono" font-size="9.5" fill="#34D399">redis · atomic lua boundary</text>
+<line x1="142" y1="96" x2="180" y2="96" stroke="#6E7681" stroke-width="1.35" marker-end="url(#rl-arr-dark)"/>
+<line x1="358" y1="96" x2="402" y2="96" stroke="#6E7681" stroke-width="1.35" marker-end="url(#rl-arr-dark)"/>
+<line x1="598" y1="96" x2="674" y2="96" stroke="#F07178" stroke-width="1.35" stroke-opacity="0.85" marker-end="url(#rl-arr-r-dark)"/>
+<line x1="502" y1="122" x2="502" y2="162" stroke="#34D399" stroke-width="1.35" stroke-opacity="0.9" marker-end="url(#rl-arr-g-dark)"/>
+<line x1="412" y1="190" x2="368" y2="190" stroke="#6E7681" stroke-width="1.35" marker-end="url(#rl-arr-dark)"/>
+<line x1="226" y1="190" x2="184" y2="190" stroke="#6E7681" stroke-width="1.35" marker-end="url(#rl-arr-dark)"/>
+<line x1="600" y1="190" x2="674" y2="190" stroke="#6E7681" stroke-width="1.35" marker-end="url(#rl-arr-dark)"/>
+<rect x="615" y="75" width="52" height="14" rx="2" fill="#0D1117" fill-opacity="0.9"/>
+<text x="641" y="85.5" class="mono" font-size="9" fill="#F07178" text-anchor="middle">stock = 0</text>
+<text x="512" y="149" class="mono" font-size="9.5" fill="#34D399">stock &gt; 0</text>
+<text x="389" y="180" class="mono" font-size="9" fill="#6E7681" text-anchor="middle">async</text>
+<text x="204" y="180" class="mono" font-size="9" fill="#6E7681" text-anchor="middle">batch</text>
+<text x="638" y="180" class="mono" font-size="9" fill="#6E7681" text-anchor="middle">ttl zset</text>
+<rect x="20" y="70" width="122" height="52" rx="6" fill="#131820" stroke="#374151"/>
+<text x="81" y="93" class="mono" font-size="11.5" font-weight="600" fill="#F0F3F6" text-anchor="middle">10k burst</text>
+<text x="81" y="110" class="mono" font-size="9.5" fill="#6E7681" text-anchor="middle">200 conns · HTTP</text>
+<rect x="182" y="70" width="176" height="52" rx="6" fill="#131820" stroke="#374151"/>
+<text x="270" y="93" class="mono" font-size="11" font-weight="600" fill="#F0F3F6" text-anchor="middle">Token Bucket</text>
+<text x="270" y="110" class="mono" font-size="9.5" fill="#6E7681" text-anchor="middle">+ SET NX idempotency</text>
+<rect x="406" y="70" width="192" height="52" rx="6" fill="#0D1117" stroke="#34D399" stroke-width="1.35"/>
+<text x="502" y="93" class="mono" font-size="11.5" font-weight="600" fill="#34D399" text-anchor="middle">reserve_stock.lua</text>
+<text x="502" y="110" class="mono" font-size="9.5" fill="#9BA4B0" text-anchor="middle">1-per-user · TIME · decr</text>
+<rect x="676" y="70" width="164" height="52" rx="6" fill="#291417" fill-opacity="0.55" stroke="#F07178" stroke-opacity="0.8"/>
+<text x="758" y="93" class="mono" font-size="11.5" font-weight="600" fill="#F07178" text-anchor="middle">409 Sold Out</text>
+<text x="758" y="110" class="mono" font-size="9.5" fill="#9BA4B0" text-anchor="middle">0 DB hits</text>
+<rect x="20" y="164" width="162" height="52" rx="6" fill="#131820" stroke="#374151"/>
+<text x="101" y="187" class="mono" font-size="11" font-weight="600" fill="#F0F3F6" text-anchor="middle">Postgres 16</text>
+<text x="101" y="204" class="mono" font-size="9.5" fill="#6E7681" text-anchor="middle">ON CONFLICT · 3 conns</text>
+<rect x="226" y="164" width="140" height="52" rx="6" fill="#131820" stroke="#374151"/>
+<text x="296" y="187" class="mono" font-size="11" font-weight="600" fill="#F0F3F6" text-anchor="middle">XREADGROUP</text>
+<text x="296" y="204" class="mono" font-size="9.5" fill="#6E7681" text-anchor="middle">50 rows / 500ms</text>
+<rect x="412" y="164" width="188" height="52" rx="6" fill="#102820" fill-opacity="0.65" stroke="#34D399"/>
+<text x="506" y="187" class="mono" font-size="11.5" font-weight="600" fill="#34D399" text-anchor="middle">202 Reserved</text>
+<text x="506" y="204" class="mono" font-size="9.5" fill="#9BA4B0" text-anchor="middle">hold created sync</text>
+<rect x="676" y="164" width="164" height="52" rx="6" fill="#131820" stroke="#374151"/>
+<text x="758" y="187" class="mono" font-size="11" font-weight="600" fill="#F0F3F6" text-anchor="middle">holds:expiry</text>
+<text x="758" y="204" class="mono" font-size="9.5" fill="#6E7681" text-anchor="middle">reclaim_hold.lua · 2s</text>
+<circle r="3" fill="#9BA4B0">  <animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#rl-p-in"/></animateMotion>  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<circle r="3" fill="#34D399">  <animateMotion dur="1.6s" begin="0.5s" repeatCount="indefinite"><mpath href="#rl-p-lua"/></animateMotion>  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.6s" begin="0.5s" repeatCount="indefinite"/></circle>
+<circle r="2.8" fill="#F07178">  <animateMotion dur="1.8s" begin="1.1s" repeatCount="indefinite"><mpath href="#rl-p-rej"/></animateMotion>  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" begin="1.1s" repeatCount="indefinite"/></circle>
+<circle r="3" fill="#34D399">  <animateMotion dur="1.4s" begin="0.9s" repeatCount="indefinite"><mpath href="#rl-p-ok"/></animateMotion>  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.4s" begin="0.9s" repeatCount="indefinite"/></circle>
+<circle r="2.8" fill="#9BA4B0">  <animateMotion dur="1.5s" begin="1.3s" repeatCount="indefinite"><mpath href="#rl-p-stream"/></animateMotion>  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.5s" begin="1.3s" repeatCount="indefinite"/></circle>
+<circle r="2.8" fill="#9BA4B0">  <animateMotion dur="1.5s" begin="1.8s" repeatCount="indefinite"><mpath href="#rl-p-flush"/></animateMotion>  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.5s" begin="1.8s" repeatCount="indefinite"/></circle>
+<circle r="2.8" fill="#E5A93D">  <animateMotion dur="2.1s" begin="1.5s" repeatCount="indefinite"><mpath href="#rl-p-hold"/></animateMotion>  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.1s" begin="1.5s" repeatCount="indefinite"/></circle>
+<line x1="1" y1="230" x2="859" y2="230" stroke="#262D37" stroke-width="1"/>
+<text x="18" y="252" class="mono" font-size="10.5" fill="#6E7681">Compose: 3,334 req/s avg · 73ms p99 · 100/100 orders · XAUTOCLAIM crash recovery</text>
+<text x="842" y="252" class="mono" font-size="10.5" fill="#9BA4B0" text-anchor="end">12/12 integration tests</text>
+</svg>
